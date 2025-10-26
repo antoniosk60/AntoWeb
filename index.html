@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web - Programación y Desarrollo Web</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #0f1113;
+            --bg-darker: #050505;
+            --primary: #0d6efd;
+            --accent: #ffc107;
+            --text-light: #e9eef2;
+            --text-muted: #9aa0a6;
+            --border-color: rgba(255,255,255,0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navbar mejorada */
+        .navbar {
+            background-color: var(--bg-darker) !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 0.3rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent) !important;
+            background-color: rgba(255, 193, 7, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(10,10,10,0.9) 0%, rgba(15,17,19,0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80') center/cover no-repeat;
+            padding: 7rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 0.7rem 1.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+        }
+
+        /* Cards mejoradas */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-title {
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+        }
+
+        /* Listas mejoradas */
+        .list-group-item {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border-color: var(--border-color);
+            padding: 1rem 1.25rem;
+        }
+
+        .list-group-item:hover {
+            background-color: rgba(255, 193, 7, 0.05);
+        }
+
+        /* Formulario mejorado */
+        .form-control {
+            background-color: rgba(15, 17, 19, 0.7);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.8rem 1rem;
+        }
+
+        .form-control:focus {
+            background-color: rgba(15, 17, 19, 0.9);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+            color: var(--text-light);
+        }
+
+        .form-label {
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer mejorado */
+        footer {
+            background-color: var(--bg-darker);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin: 0 0.5rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .social a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Secciones */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Iconos y elementos visuales */
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .badge-tech {
+            background-color: rgba(13, 110, 253, 0.2);
+            color: var(--primary);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+            display: inline-block;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="definicion.html">Qué es</a></li>
+                    <li class="nav-item"><a class="nav-link" href="efectos.html">Tendencias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="causas.html">Herramientas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="prevencion.html">Mejores prácticas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="conclusion.html">Recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Programación y Desarrollo Web</h1>
+            <p class="fade-in">Domina las herramientas y técnicas más modernas para crear experiencias web excepcionales.</p>
+            <a href="definicion.html" class="btn btn-primary btn-lg fade-in">Comenzar a aprender</a>
+        </div>
+    </section>
+
+    <!-- Sección de contenido destacado -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Explora el Mundo del Desarrollo Web</h2>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="card service-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="card-title">Fundamentos</h3>
+                        <p class="card-text">Aprende los conceptos básicos del desarrollo web frontend y backend.</p>
+                        <a href="definicion.html" class="btn btn-outline-primary mt-3">Ver más</a>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card service-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 class="card-title">Herramientas</h3>
+                        <p class="card-text">Descubre las tecnologías y frameworks más utilizados en la industria.</p>
+                        <a href="causas.html" class="btn btn-outline-primary mt-3">Ver más</a>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="card service-card">
+                        <div class="tech-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="card-title">Tendencias</h3>
+                        <p class="card-text">Mantente actualizado con las últimas tendencias en desarrollo web.</p>
+                        <a href="efectos.html" class="btn btn-outline-primary mt-3">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de tecnologías populares -->
+    <section class="bg-darker">
+        <div class="container">
+            <h2 class="section-title">Tecnologías Populares</h2>
+            <div class="row text-center">
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">React</span>
+                </div>
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">Vue.js</span>
+                </div>
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">Node.js</span>
+                </div>
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">TypeScript</span>
+                </div>
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">Python</span>
+                </div>
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">MongoDB</span>
+                </div>
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">PostgreSQL</span>
+                </div>
+                <div class="col-6 col-md-3 mb-4 fade-in">
+                    <span class="badge-tech">Docker</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="mb-3 mb-md-0">
+                    <small>© AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web 2025 - Programación y Desarrollo Web</small>
+                </div>
+                <div class="social">
+                    <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+   
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Activar enlaces de navegación según la página actual
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentLocation = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if(link.getAttribute('href') === currentLocation.split('/').pop()) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Animación de elementos al hacer scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = "1";
+                        element.style.transform = "translateY(0)";
+                    }
+                });
+            };
+            
+            // Establecer estado inicial para elementos con fade-in
+            fadeElements.forEach(element => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(20px)";
+                element.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+            });
+            
+            window.addEventListener('scroll', fadeInOnScroll);
+            fadeInOnScroll(); // Ejecutar una vez al cargar la página
+        });
+    </script>
+</body>
+</html>

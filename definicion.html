@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Qué es el Desarrollo Web — AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #0f1113;
+      --bg-darker: #050505;
+      --primary: #0d6efd;
+      --accent: #ffc107;
+      --text-light: #e9eef2;
+      --text-muted: #9aa0a6;
+      --border-color: rgba(255,255,255,0.1);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Navbar mejorada */
+    .navbar {
+      background-color: var(--bg-darker) !important;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+      padding: 0.8rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--text-light) !important;
+      font-weight: 500;
+      margin: 0 0.3rem;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent) !important;
+      background-color: rgba(255, 193, 7, 0.1);
+    }
+
+    /* Hero Section */
+    .page-hero {
+      background: linear-gradient(135deg, rgba(10,10,10,0.9) 0%, rgba(15,17,19,0.8) 100%), 
+                  url('https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80') center/cover no-repeat;
+      padding: 5rem 0;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--text-muted);
+    }
+
+    /* Cards mejoradas */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .card-title {
+      color: var(--text-light);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+    }
+
+    /* Iconos y elementos visuales */
+    .tech-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .service-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .badge-tech {
+      background-color: rgba(13, 110, 253, 0.2);
+      color: var(--primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin: 0.2rem;
+      display: inline-block;
+    }
+
+    /* Secciones */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    /* Proceso de desarrollo */
+    .process-step {
+      position: relative;
+      padding-left: 3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .process-step:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2rem;
+      height: 2rem;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-dark);
+      font-weight: bold;
+    }
+
+    .process-step:nth-child(1):before { content: '1'; }
+    .process-step:nth-child(2):before { content: '2'; }
+    .process-step:nth-child(3):before { content: '3'; }
+    .process-step:nth-child(4):before { content: '4'; }
+
+    /* Footer mejorado */
+    footer {
+      background-color: var(--bg-darker);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .social a {
+      color: var(--text-light);
+      font-size: 1.2rem;
+      margin: 0 0.5rem;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .social a:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .page-hero p {
+        font-size: 1.1rem;
+      }
+      
+      section {
+        padding: 2rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="definicion.html">Qué es</a></li>
+          <li class="nav-item"><a class="nav-link" href="efectos.html">Tendencias</a></li>
+          <li class="nav-item"><a class="nav-link" href="causas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="prevencion.html">Mejores prácticas</a></li>
+          <li class="nav-item"><a class="nav-link" href="conclusion.html">Recursos</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="fade-in">¿Qué es el Desarrollo Web?</h1>
+      <p class="fade-in">Descubre el fascinante mundo de la creación de aplicaciones y sitios web modernos</p>
+    </div>
+  </section>
+
+  <main class="py-3">
+    <div class="container">
+      <!-- Introducción -->
+      <section class="mb-5 fade-in">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h2 class="mb-4">El arte de construir experiencias digitales</h2>
+            <p class="lead">El desarrollo web combina diseño, programación y arquitectura de software para construir aplicaciones y sitios accesibles desde el navegador.</p>
+            <p>En la era digital actual, el desarrollo web se ha convertido en una disciplina fundamental que impulsa la innovación y conecta a las personas con servicios, información y entretenimiento en todo el mundo.</p>
+          </div>
+          <div class="col-lg-4">
+            <div class="card p-4 text-center">
+              <div class="tech-icon">
+                <i class="fas fa-globe"></i>
+              </div>
+              <h4>Web Global</h4>
+              <p class="card-text">Más de 5 mil millones de usuarios en Internet</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frontend vs Backend -->
+      <section class="mb-5">
+        <h2 class="section-title">Las Dos Caras del Desarrollo Web</h2>
+        <div class="row g-4">
+          <div class="col-md-6 fade-in">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon text-center">
+                  <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3 class="card-title text-center">Frontend</h3>
+                <p class="card-text">También conocido como desarrollo del lado del cliente, se ocupa de todo lo que los usuarios ven y con lo que interactúan directamente en el navegador.</p>
+                <h5 class="mt-4">Tecnologías principales:</h5>
+                <div class="mt-3">
+                  <span class="badge-tech">HTML</span>
+                  <span class="badge-tech">CSS</span>
+                  <span class="badge-tech">JavaScript</span>
+                  <span class="badge-tech">React</span>
+                  <span class="badge-tech">Vue.js</span>
+                  <span class="badge-tech">Angular</span>
+                  <span class="badge-tech">Svelte</span>
+                </div>
+                <h5 class="mt-4">Responsabilidades:</h5>
+                <ul class="mt-2">
+                  <li>Interfaz de usuario (UI)</li>
+                  <li>Experiencia de usuario (UX)</li>
+                  <li>Diseño responsivo</li>
+                  <li>Interactividad y animaciones</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 fade-in">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon text-center">
+                  <i class="fas fa-server"></i>
+                </div>
+                <h3 class="card-title text-center">Backend</h3>
+                <p class="card-text">Conocido como desarrollo del lado del servidor, se encarga de la lógica de negocio, bases de datos, autenticación y toda la funcionalidad que ocurre detrás de escena.</p>
+                <h5 class="mt-4">Tecnologías principales:</h5>
+                <div class="mt-3">
+                  <span class="badge-tech">Node.js</span>
+                  <span class="badge-tech">Python</span>
+                  <span class="badge-tech">PHP</span>
+                  <span class="badge-tech">Java</span>
+                  <span class="badge-tech">C#</span>
+                  <span class="badge-tech">Ruby</span>
+                  <span class="badge-tech">Go</span>
+                </div>
+                <h5 class="mt-4">Responsabilidades:</h5>
+                <ul class="mt-2">
+                  <li>Bases de datos</li>
+                  <li>APIs y servicios web</li>
+                  <li>Autenticación y autorización</li>
+                  <li>Lógica de negocio</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proceso de desarrollo -->
+      <section class="mb-5">
+        <h2 class="section-title">El Proceso de Desarrollo Web</h2>
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="process-step fade-in">
+              <h4>Planificación y Análisis</h4>
+              <p>Definición de objetivos, investigación de usuarios, creación de wireframes y establecimiento de requisitos técnicos.</p>
+            </div>
+            <div class="process-step fade-in">
+              <h4>Diseño</h4>
+              <p>Creación de mockups, diseño de interfaz de usuario (UI) y experiencia de usuario (UX), selección de paleta de colores y tipografía.</p>
+            </div>
+            <div class="process-step fade-in">
+              <h4>Desarrollo</h4>
+              <p>Implementación del frontend y backend, integración de bases de datos, creación de APIs y desarrollo de funcionalidades.</p>
+            </div>
+            <div class="process-step fade-in">
+              <h4>Pruebas y Lanzamiento</h4>
+              <p>Testing de funcionalidad, usabilidad, seguridad y rendimiento. Despliegue en servidores y monitoreo post-lanzamiento.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tipos de desarrolladores -->
+      <section>
+        <h2 class="section-title">Roles en el Desarrollo Web</h2>
+        <div class="row g-4">
+          <div class="col-md-4 fade-in">
+            <div class="card text-center h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon">
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <h4 class="card-title">Frontend Developer</h4>
+                <p class="card-text">Especializado en interfaces de usuario, interactividad y experiencia visual. Domina HTML, CSS y JavaScript.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in">
+            <div class="card text-center h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon">
+                  <i class="fas fa-database"></i>
+                </div>
+                <h4 class="card-title">Backend Developer</h4>
+                <p class="card-text">Enfocado en servidores, bases de datos y lógica de aplicación. Trabaja con lenguajes como Python, Java o Node.js.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in">
+            <div class="card text-center h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h4 class="card-title">Full Stack Developer</h4>
+                <p class="card-text">Combina habilidades de frontend y backend, capaz de desarrollar una aplicación web completa de principio a fin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="py-4 mt-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="mb-3 mb-md-0">
+          <small>© AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web 2025 - Programación y Desarrollo Web</small>
+        </div>
+        <div class="social">
+          <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+ 
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Activar enlaces de navegación según la página actual
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animación de elementos al hacer scroll
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const fadeInOnScroll = function() {
+        fadeElements.forEach(element => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+          
+          if (elementTop < window.innerHeight - elementVisible) {
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
+          }
+        });
+      };
+      
+      // Establecer estado inicial para elementos con fade-in
+      fadeElements.forEach(element => {
+        element.style.opacity = "0";
+        element.style.transform = "translateY(20px)";
+        element.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+      });
+      
+      window.addEventListener('scroll', fadeInOnScroll);
+      fadeInOnScroll(); // Ejecutar una vez al cargar la página
+    });
+  </script>
+</body>
+</html>

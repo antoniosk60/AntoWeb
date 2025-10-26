@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Herramientas de Desarrollo Web — AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #0f1113;
+      --bg-darker: #050505;
+      --primary: #0d6efd;
+      --accent: #ffc107;
+      --text-light: #e9eef2;
+      --text-muted: #9aa0a6;
+      --border-color: rgba(255,255,255,0.1);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Navbar mejorada */
+    .navbar {
+      background-color: var(--bg-darker) !important;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.5);
+      padding: 0.8rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--text-light) !important;
+      font-weight: 500;
+      margin: 0 0.3rem;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent) !important;
+      background-color: rgba(255, 193, 7, 0.1);
+    }
+
+    /* Hero Section */
+    .page-hero {
+      background: linear-gradient(135deg, rgba(10,10,10,0.9) 0%, rgba(15,17,19,0.8) 100%), 
+                  url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80') center/cover no-repeat;
+      padding: 5rem 0;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--text-muted);
+    }
+
+    /* Cards mejoradas */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      transition: all 0.3s;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .card-title {
+      color: var(--text-light);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+    }
+
+    /* Iconos y elementos visuales */
+    .tech-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .tool-badge {
+      background-color: rgba(13, 110, 253, 0.2);
+      color: var(--primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin: 0.2rem;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .tool-badge:hover {
+      background-color: rgba(13, 110, 253, 0.3);
+      transform: scale(1.05);
+    }
+
+    .tool-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* Secciones */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    /* Listas mejoradas */
+    .tool-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .tool-list li {
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      border-left: 4px solid var(--accent);
+      transition: all 0.3s;
+    }
+
+    .tool-list li:hover {
+      transform: translateX(5px);
+      background-color: rgba(255, 193, 7, 0.05);
+    }
+
+    /* Footer mejorado */
+    footer {
+      background-color: var(--bg-darker);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .social a {
+      color: var(--text-light);
+      font-size: 1.2rem;
+      margin: 0 0.5rem;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .social a:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    /* Stack Cards */
+    .stack-card {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stack-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    /* Comparación de herramientas */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .comparison-table th {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .page-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .page-hero p {
+        font-size: 1.1rem;
+      }
+      
+      section {
+        padding: 2rem 0;
+      }
+      
+      .comparison-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="definicion.html">Qué es</a></li>
+          <li class="nav-item"><a class="nav-link" href="efectos.html">Tendencias</a></li>
+          <li class="nav-item"><a class="nav-link active" href="causas.html">Herramientas</a></li>
+          <li class="nav-item"><a class="nav-link" href="prevencion.html">Mejores prácticas</a></li>
+          <li class="nav-item"><a class="nav-link" href="conclusion.html">Recursos</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="fade-in">Herramientas de Desarrollo Web</h1>
+      <p class="fade-in">Elige las herramientas adecuadas según tu proyecto: velocidad, mantenimiento y comunidad importan</p>
+    </div>
+  </section>
+
+  <main class="py-3">
+    <div class="container">
+      <!-- Stacks Populares -->
+      <section class="mb-5">
+        <h2 class="section-title">Stacks Tecnológicos Populares</h2>
+        <div class="row g-4">
+          <div class="col-md-4 fade-in">
+            <div class="card stack-card">
+              <div class="stack-icon">
+                <i class="fab fa-react"></i>
+              </div>
+              <h3 class="card-title">MERN Stack</h3>
+              <p class="card-text">Ideal para aplicaciones JavaScript full-stack con React en el frontend.</p>
+              <div class="mt-3">
+                <span class="tool-badge">MongoDB</span>
+                <span class="tool-badge">Express.js</span>
+                <span class="tool-badge">React</span>
+                <span class="tool-badge">Node.js</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in">
+            <div class="card stack-card">
+              <div class="stack-icon">
+                <i class="fab fa-vuejs"></i>
+              </div>
+              <h3 class="card-title">JAMstack</h3>
+              <p class="card-text">Arquitectura moderna para sitios rápidos, seguros y escalables.</p>
+              <div class="mt-3">
+                <span class="tool-badge">JavaScript</span>
+                <span class="tool-badge">APIs</span>
+                <span class="tool-badge">Markup</span>
+                <span class="tool-badge">Vue/Nuxt</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in">
+            <div class="card stack-card">
+              <div class="stack-icon">
+                <i class="fab fa-python"></i>
+              </div>
+              <h3 class="card-title">Python Django</h3>
+              <p class="card-text">Perfecto para aplicaciones empresariales y contenido dinámico.</p>
+              <div class="mt-3">
+                <span class="tool-badge">Python</span>
+                <span class="tool-badge">Django</span>
+                <span class="tool-badge">PostgreSQL</span>
+                <span class="tool-badge">React/Vue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Herramientas por Categoría -->
+      <section class="mb-5">
+        <h2 class="section-title">Herramientas por Categoría</h2>
+        <div class="row g-4">
+          <!-- Frontend -->
+          <div class="col-md-6 fade-in">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <h3 class="card-title">
+                  <i class="fas fa-paint-brush me-2"></i>
+                  Frontend
+                </h3>
+                <p class="card-text">Frameworks y librerías para el desarrollo de interfaces de usuario:</p>
+                <ul class="tool-list mt-3">
+                  <li>
+                    <strong>React / Next.js</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">Componentes</span>
+                      <span class="tool-badge">Virtual DOM</span>
+                      <span class="tool-badge">SSR</span>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Vue / Nuxt</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">Progresivo</span>
+                      <span class="tool-badge">Composition API</span>
+                      <span class="tool-badge">SSG</span>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Svelte / SvelteKit</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">Compilado</span>
+                      <span class="tool-badge">Menos código</span>
+                      <span class="tool-badge">Rendimiento</span>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Angular</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">Empresarial</span>
+                      <span class="tool-badge">TypeScript</span>
+                      <span class="tool-badge">Completo</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="col-md-6 fade-in">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <h3 class="card-title">
+                  <i class="fas fa-server me-2"></i>
+                  Backend
+                </h3>
+                <p class="card-text">Tecnologías para el desarrollo del lado del servidor:</p>
+                <ul class="tool-list mt-3">
+                  <li>
+                    <strong>Node.js (Express, Fastify)</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">JavaScript</span>
+                      <span class="tool-badge">NPM</span>
+                      <span class="tool-badge">Event-driven</span>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Python (Django, FastAPI)</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">Rápido desarrollo</span>
+                      <span class="tool-badge">ML/AI</span>
+                      <span class="tool-badge">Legibilidad</span>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Go, PHP, Ruby</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">Rendimiento</span>
+                      <span class="tool-badge">WordPress</span>
+                      <span class="tool-badge">Ruby on Rails</span>
+                    </div>
+                  </li>
+                  <li>
+                    <strong>Java Spring</strong>
+                    <div class="mt-2">
+                      <span class="tool-badge">Empresarial</span>
+                      <span class="tool-badge">Escalable</span>
+                      <span class="tool-badge">Seguro</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bases de Datos -->
+          <div class="col-md-6 fade-in">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <h3 class="card-title">
+                  <i class="fas fa-database me-2"></i>
+                  Bases de Datos
+                </h3>
+                <p class="card-text">Sistemas de gestión de datos para diferentes necesidades:</p>
+                <div class="row mt-3">
+                  <div class="col-6">
+                    <h6>SQL (Relacional)</h6>
+                    <ul class="list-unstyled">
+                      <li><span class="tool-badge">PostgreSQL</span></li>
+                      <li><span class="tool-badge">MySQL</span></li>
+                      <li><span class="tool-badge">SQL Server</span></li>
+                    </ul>
+                  </div>
+                  <div class="col-6">
+                    <h6>NoSQL</h6>
+                    <ul class="list-unstyled">
+                      <li><span class="tool-badge">MongoDB</span></li>
+                      <li><span class="tool-badge">Redis</span></li>
+                      <li><span class="tool-badge">Firebase</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="mt-3"><strong>Serverless:</strong> Firebase, Supabase, AWS DynamoDB</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DevOps -->
+          <div class="col-md-6 fade-in">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <h3 class="card-title">
+                  <i class="fas fa-cloud me-2"></i>
+                  DevOps & Cloud
+                </h3>
+                <p class="card-text">Herramientas para despliegue, CI/CD y infraestructura:</p>
+                <div class="row mt-3">
+                  <div class="col-6">
+                    <h6>Contenedores</h6>
+                    <ul class="list-unstyled">
+                      <li><span class="tool-badge">Docker</span></li>
+                      <li><span class="tool-badge">Kubernetes</span></li>
+                    </ul>
+                  </div>
+                  <div class="col-6">
+                    <h6>CI/CD</h6>
+                    <ul class="list-unstyled">
+                      <li><span class="tool-badge">GitHub Actions</span></li>
+                      <li><span class="tool-badge">GitLab CI</span></li>
+                      <li><span class="tool-badge">Jenkins</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="mt-3"><strong>Cloud Providers:</strong> AWS, Google Cloud, Azure, Vercel, Netlify</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparación de Frameworks -->
+      <section class="mb-5">
+        <h2 class="section-title">Comparación de Frameworks Frontend</h2>
+        <div class="card fade-in">
+          <div class="card-body p-4">
+            <div class="table-responsive">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Framework</th>
+                    <th>Lenguaje</th>
+                    <th>Tamaño Bundle</th>
+                    <th>Curva Aprendizaje</th>
+                    <th>Caso de Uso Ideal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>React</strong></td>
+                    <td>JavaScript/TS</td>
+                    <td>~42KB</td>
+                    <td>Media</td>
+                    <td>Aplicaciones complejas, equipos grandes</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Vue</strong></td>
+                    <td>JavaScript/TS</td>
+                    <td>~34KB</td>
+                    <td>Baja</td>
+                    <td>Proyectos progresivos, startups</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Svelte</strong></td>
+                    <td>JavaScript/TS</td>
+                    <td>~10KB</td>
+                    <td>Baja</td>
+                    <td>Performance crítica, proyectos pequeños</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Angular</strong></td>
+                    <td>TypeScript</td>
+                    <td>~143KB</td>
+                    <td>Alta</td>
+                    <td>Empresas grandes, aplicaciones complejas</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Herramientas de Desarrollo -->
+      <section>
+        <h2 class="section-title">Herramientas de Desarrollo</h2>
+        <div class="row g-4">
+          <div class="col-md-4 fade-in">
+            <div class="card text-center h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon">
+                  <i class="fas fa-code"></i>
+                </div>
+                <h4 class="card-title">Editores & IDEs</h4>
+                <p class="card-text">VS Code, WebStorm, Sublime Text, Vim con extensiones para productividad.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in">
+            <div class="card text-center h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon">
+                  <i class="fab fa-git-alt"></i>
+                </div>
+                <h4 class="card-title">Control de Versiones</h4>
+                <p class="card-text">Git, GitHub, GitLab, Bitbucket para colaboración y gestión de código.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-in">
+            <div class="card text-center h-100">
+              <div class="card-body p-4">
+                <div class="tech-icon">
+                  <i class="fas fa-vial"></i>
+                </div>
+                <h4 class="card-title">Testing</h4>
+                <p class="card-text">Jest, Cypress, Playwright, Testing Library para calidad de código.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="py-4 mt-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="mb-3 mb-md-0">
+          <small>© AntonioWeb © DevFlow 2025 - Programación y Desarrollo Web 2025 - Programación y Desarrollo Web</small>
+        </div>
+        <div class="social">
+          <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Activar enlaces de navegación según la página actual
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animación de elementos al hacer scroll
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const fadeInOnScroll = function() {
+        fadeElements.forEach(element => {
+          const elementTop = element.getBoundingClientRect().top;
+          const elementVisible = 150;
+          
+          if (elementTop < window.innerHeight - elementVisible) {
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
+          }
+        });
+      };
+      
+      // Establecer estado inicial para elementos con fade-in
+      fadeElements.forEach(element => {
+        element.style.opacity = "0";
+        element.style.transform = "translateY(20px)";
+        element.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+      });
+      
+      window.addEventListener('scroll', fadeInOnScroll);
+      fadeInOnScroll(); // Ejecutar una vez al cargar la página
+    });
+  </script>
+</body>
+</html>

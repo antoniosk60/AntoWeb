@@ -1,0 +1,26 @@
+:root {
+  --bg: #0b0b0b;
+  --card: #0f1113;
+  --muted: #9aa0a6;
+  --accent: #ffc107;
+}
+
+body.bg-dark { background: var(--bg); color: #e9eef2; }
+
+.navbar.bg-black { background: #0a0a0a !important; }
+.hero {
+  background: linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1526378723111-2e15f4be35d5?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;
+  padding: 5rem 0;
+}
+.bg-card { background: var(--card); color: #e9eef2; }
+.card .card-title { color: #fff; }
+a.text-decoration-none:hover { text-decoration: none; opacity: .85; }
+footer { color: var(--muted); font-size: .9rem; }
+.social a { color: #e9eef2; opacity: .95; }
+.btn-warning { background: var(--accent); border-color: var(--accent); color: #111; }
+.border-secondary { border-color: rgba(255,255,255,0.06) !important; }
+
+/* tarjetas */
+.card { box-shadow: 0 6px 18px rgba(0,0,0,0.6); border-radius: 12px; }
+input, textarea { background: transparent; color: #e9eef2; border:1px solid rgba(255,255,255,0.15); }
+input:focus, textarea:focus { box-shadow:none; border-color: var(--accent); outline: none; }
